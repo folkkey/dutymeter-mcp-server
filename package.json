@@ -1,0 +1,16 @@
+{
+  "name": "@dutymeter/remote-mcp-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-auth, zero-dependency Remote Streamable-HTTP MCP Server for DutyMeter 2026–2028 cross-border landed cost, EU €3+€2 IOSS, US Section 321 repeal, and DDP margin pricing on Cloudflare Workers.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

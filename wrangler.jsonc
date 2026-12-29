@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dutymeter-mcp",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "mcp.dutymeter.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "DUTYMETER_ORIGIN": "https://dutymeter.com",
+    "MCP_PUBLIC_ORIGIN": "https://mcp.dutymeter.com",
+    "FX_FEED_URL": "https://dutymeter.com/data/fx-latest.json"
+  }
+}
