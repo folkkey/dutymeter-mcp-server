@@ -7,7 +7,7 @@
  *   Postal transition (2027-01-20), Statutory Repeal (2027-07-01),
  *   FY2027 MPF ($2.77 automated informal, $7.61 postal, 0.3464% min $34.58 / max $670.86 formal).
  * - EU (27 member states): Jul 1, 2026 €3.00/HS-line flat duty (<= €150),
- *   proposed €2.00 direct / €0.50 EU 3PL UHF (target Nov 1, 2026),
+ *   enacted €2.00 Union Handling Fee (Reg. (EU) 2026/2108 & 2026/2152, effective Nov 1, 2026; €0.50 EU 3PL benchmark),
  *   Jul 1, 2028 EU Customs Data Hub full ad valorem transition.
  * - Japan: ¥10,000 threshold, 60% personal-use retail valuation (<= ¥16,666) vs 100% B2C CIF,
  *   mandatory exclusions for HS 61 knitwear / HS 4202 leather bags / HS 64 footwear,
@@ -15,47 +15,47 @@
  * - UK (£135), Canada (CUSMA CAD 40/150 vs non-CUSMA CAD 20), Australia (AUD 1,000 + 10% GST).
  */
 
-export const ENGINE_VERSION = "2027.1.0";
-export const STATUTORY_VERIFIED_DATE = "2026-12-28";
+export const ENGINE_VERSION = "2027.1.1";
+export const STATUTORY_VERIFIED_DATE = "2026-12-30";
 export const DUTYMETER_SITE_URL = "https://dutymeter.com";
 export const ESTIMATE_DISCLAIMER =
   "Reference estimate for 2026–2028 cross-border tariff planning based on published statutory rules and reference ECB FX rates. Not legal, customs brokerage, or tax advice; verify final HS classification and binding tariff rulings with a licensed customs broker.";
 
 export const DEFAULT_FX_SNAPSHOT = Object.freeze({
   base: "EUR",
-  date: "2026-12-21",
+  date: "2026-12-29",
   source: "Built-in ECB reference snapshot (DutyMeter)",
   rates: Object.freeze({
     EUR: 1,
-    AUD: 1.6517,
-    BRL: 6.0768,
-    CAD: 1.5431,
-    CHF: 0.9277,
-    CNY: 7.1782,
-    CZK: 24.491,
-    DKK: 7.4757,
-    GBP: 0.83743,
-    HKD: 8.384,
-    HUF: 365.4,
-    IDR: 19679.73,
-    ILS: 3.5601,
-    INR: 98.906,
-    ISK: 136.3,
-    JPY: 173.05,
-    KRW: 1427.52,
-    MXN: 21.3899,
-    MYR: 4.483,
-    NOK: 10.6535,
-    NZD: 1.9953,
-    PHP: 68.824,
-    PLN: 4.4253,
-    RON: 5.3488,
-    SEK: 11.2465,
-    SGD: 1.3934,
-    THB: 36.586,
-    TRY: 55.0748,
-    USD: 1.0707,
-    ZAR: 18.9817,
+    AUD: 1.6385,
+    BRL: 6.0564,
+    CAD: 1.5336,
+    CHF: 0.9242,
+    CNY: 7.1143,
+    CZK: 24.544,
+    DKK: 7.4758,
+    GBP: 0.83415,
+    HKD: 8.3566,
+    HUF: 365.35,
+    IDR: 19694.42,
+    ILS: 3.5393,
+    INR: 99.767,
+    ISK: 135.6,
+    JPY: 173.57,
+    KRW: 1419.4,
+    MXN: 21.2143,
+    MYR: 4.4349,
+    NOK: 10.6435,
+    NZD: 1.9868,
+    PHP: 68.513,
+    PLN: 4.435,
+    RON: 5.3496,
+    SEK: 11.238,
+    SGD: 1.3864,
+    THB: 36.224,
+    TRY: 55.0983,
+    USD: 1.0662,
+    ZAR: 19.0686,
   }),
 });
 

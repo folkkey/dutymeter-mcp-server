@@ -26,7 +26,7 @@ import {
 
 export const SERVER_NAME = "dutymeter-mcp";
 export const SERVER_TITLE = "DutyMeter 2026–2028 Cross-Border Landed Cost MCP";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.1.0";
 export const DEFAULT_MCP_ORIGIN = "https://mcp.dutymeter.com";
 export const DEFAULT_FX_FEED_URL = "https://dutymeter.com/data/fx-latest.json";
 export const GITHUB_REPO_URL = "https://github.com/folkkey/dutymeter-mcp-server";
@@ -122,7 +122,7 @@ export const MCP_TOOLS = Object.freeze([
         },
         include_eu_uhf: {
           type: "boolean",
-          description: "Explicitly include or exclude the proposed EU Union Handling Fee (€2.00 direct / €0.50 EU 3PL). Defaults to true when effective_date >= 2026-11-01.",
+          description: "Explicitly include or exclude the enacted EU Union Handling Fee (Reg. (EU) 2026/2108 & 2026/2152, effective Nov 1, 2026: €2.00 direct / €0.50 EU warehouse benchmark). Defaults to true when effective_date >= 2026-11-01.",
         },
         shipping_channel: {
           type: "string",
@@ -469,6 +469,12 @@ function formatCalculateLandedCostText(r) {
   lines.push("");
   lines.push(`FX Reference: ${r.fxDate} (${r.fxSource}) | Statutory Verified: ${STATUTORY_VERIFIED_DATE}`);
   lines.push(`Interactive Permalink: ${r.permalinkUrl}`);
+  if (r.jurisdiction === "EU") {
+    lines.push(`EU €3+€2 IOSS Comparator: ${DUTYMETER_SITE_URL}/ioss-calculator/?utm_source=mcp&utm_medium=tool_result`);
+  } else if (r.jurisdiction === "US") {
+    lines.push(`US Section 321 & Jan 2027 Postal MPF Tool: ${DUTYMETER_SITE_URL}/us-section-321-calculator/?utm_source=mcp&utm_medium=tool_result`);
+  }
+  lines.push(`Audit 10k SKUs (Zero Upload): ${DUTYMETER_SITE_URL}/bulk-csv/?utm_source=mcp&utm_medium=tool_result | Commercial Invoice PDF: ${DUTYMETER_SITE_URL}/commercial-invoice-generator/?utm_source=mcp&utm_medium=tool_result`);
   lines.push(`Note: ${r.disclaimer}`);
   return lines.join("\n");
 }
@@ -498,6 +504,7 @@ function formatEuCompareText(r) {
   }
   lines.push("");
   lines.push(`Interactive Permalink: ${r.permalinkUrl}`);
+  lines.push(`EU IOSS & 3PL Break-Even Tool: ${DUTYMETER_SITE_URL}/ioss-calculator/?utm_source=mcp&utm_medium=tool_result | Bulk CSV Audit: ${DUTYMETER_SITE_URL}/bulk-csv/?utm_source=mcp&utm_medium=tool_result`);
   lines.push(`Note: ${r.disclaimer}`);
   return lines.join("\n");
 }
@@ -554,6 +561,7 @@ function formatSolveDdpPriceText(r) {
     `- Net Profit: ${fmtMoney(r.netProfitDest, r.destCurrency)} (${r.achievedMarginPct}% achieved vs ${r.targetMarginPct}% target; feasible=${r.feasible})`,
     "",
     `Interactive Permalink: ${r.permalinkUrl}`,
+    `Reprice 10k SKUs Locally (CSV): ${DUTYMETER_SITE_URL}/bulk-csv/?utm_source=mcp&utm_medium=tool_result | Shopify DDP Solver: ${DUTYMETER_SITE_URL}/shopify-ddp-calculator/?utm_source=mcp&utm_medium=tool_result`,
     `Note: ${r.disclaimer}`,
   ];
   return lines.join("\n");
@@ -1121,13 +1129,16 @@ export function buildLandingHtml(mcpOrigin = DEFAULT_MCP_ORIGIN) {
 
     <div class="links">
       <a class="btn" href="${DUTYMETER_SITE_URL}/?utm_source=mcp">DutyMeter Interactive Calculator</a>
-      <a class="btn btn-ghost" href="${DUTYMETER_SITE_URL}/bulk-csv/?utm_source=mcp">10k-SKU Bulk CSV Simulator (100% Browser)</a>
+      <a class="btn btn-ghost" href="${DUTYMETER_SITE_URL}/ioss-calculator/?utm_source=mcp">EU €3+€2 IOSS Comparator</a>
+      <a class="btn btn-ghost" href="${DUTYMETER_SITE_URL}/bulk-csv/?utm_source=mcp">10k-SKU Bulk CSV Simulator</a>
       <a class="btn btn-ghost" href="${DUTYMETER_SITE_URL}/commercial-invoice-generator/?utm_source=mcp">Commercial Invoice PDF</a>
       <a class="btn btn-ghost" href="${GITHUB_REPO_URL}">GitHub Repository</a>
+      <a class="btn btn-ghost" href="https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp" rel="noopener">Glama MCP Listing</a>
     </div>
 
     <footer>
-      <strong>Engine v${ENGINE_VERSION} · Statutory rules verified ${STATUTORY_VERIFIED_DATE}.</strong><br />
+      <strong>Engine v${ENGINE_VERSION} · Statutory rules verified ${STATUTORY_VERIFIED_DATE} (EU Reg. 2026/2108 &amp; 2026/2152).</strong>
+      Listed on <a href="https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp" rel="noopener">Glama MCP Directory</a>.<br />
       ${ESTIMATE_DISCLAIMER}
     </footer>
   </main>

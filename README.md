@@ -116,3 +116,9 @@ Figures produced by this server are **reference estimates for 2026–2028 cross-
 ## License
 
 MIT © DutyMeter — [https://dutymeter.com/](https://dutymeter.com/)
+
+## Glama MCP Directory & Online Inspector
+
+[![Glama MCP Server](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp/badge.svg)](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp)
+
+Browse tools, inspect the server score, and test DutyMeter online via [Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp).

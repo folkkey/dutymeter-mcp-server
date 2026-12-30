@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.folkkey/dutymeter-mcp-server",
-  "title": "DutyMeter 2026–2028 Cross-Border Landed Cost MCP Server",
+  "title": "DutyMeter 2026\u20132028 Cross-Border Landed Cost MCP Server",
   "description": "2026-2028 landed cost, EU EUR 3+2 IOSS, US Sec 321 repeal & DDP pricing across 32 markets",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://dutymeter.com/",
   "repository": {
     "url": "https://github.com/folkkey/dutymeter-mcp-server",

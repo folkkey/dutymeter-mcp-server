@@ -427,7 +427,7 @@ test("14. Live FX fetch caches for 12h in Edge Cache and falls back gracefully o
     })
   ).json();
   assert.equal(res3.result.structuredContent.fxDate, DEFAULT_FX_SNAPSHOT.date);
-  assert.equal(res3.result.structuredContent.goodsDest, 107.07);
+  assert.equal(res3.result.structuredContent.goodsDest, Math.round(100 * DEFAULT_FX_SNAPSHOT.rates.USD * 100) / 100);
 });
 
 test("16. UK £135, Canada CUSMA vs non-CUSMA, Australia AUD 1,000, and GET /health", async () => {
