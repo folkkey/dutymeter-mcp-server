@@ -119,6 +119,8 @@ MIT © DutyMeter — [https://dutymeter.com/](https://dutymeter.com/)
 
 ## Glama MCP Directory & Online Inspector
 
+[![folkkey/dutymeter-mcp-server MCP server](https://glama.ai/mcp/servers/folkkey/dutymeter-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/folkkey/dutymeter-mcp-server)
+
 [![Glama MCP Server](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp/badge.svg)](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp)
 
 Browse tools, inspect the server score, and test DutyMeter online via [Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp).
